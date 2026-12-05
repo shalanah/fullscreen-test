@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/base.css">
+<title>JS innerHeight · Fullscreen test</title>
+<style>
+  .stage { height: var(--app-h, 100vh); }
+</style>
+<script>
+  // Classic hack: copy window.innerHeight into a CSS variable on every resize
+  const setAppHeight = () => document.documentElement.style.setProperty('--app-h', innerHeight + 'px');
+  setAppHeight();
+  addEventListener('resize', setAppHeight);
+</script>
+</head>
+<body data-method="JS innerHeight">
+<main class="stage"></main>
+<script src="../assets/debug.js"></script>
+</body>
+</html>

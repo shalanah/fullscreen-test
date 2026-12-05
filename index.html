@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/base.css">
+<title>Fullscreen test</title>
+<style>
+  /* The page is locked; only the list area scrolls so links stay reachable in landscape */
+  .home {
+    position: fixed;
+    inset: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: calc(env(safe-area-inset-top, 0px) + 16px) calc(env(safe-area-inset-right, 0px) + 16px)
+      calc(env(safe-area-inset-bottom, 0px) + 16px) calc(env(safe-area-inset-left, 0px) + 16px);
+  }
+  h1 { margin: 0 0 4px; font-size: 22px; }
+  p { margin: 0 0 12px; color: #bbb; }
+  ol { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 8px; }
+  ol a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #1d3557;
+    text-decoration: none;
+    color: #fff;
+  }
+  ol b { font-family: ui-monospace, Menlo, monospace; }
+  ol span { display: block; font-size: 12px; color: #a8c5e0; }
+  code { color: #ffd166; }
+</style>
+</head>
+<body>
+<main class="home">
+  <h1>Fullscreen test</h1>
+  <p>Each page sizes a red-bordered box to fill the screen a different way. Green corners and the
+    TOP/BOTTOM tabs should all be visible, and the page should never scroll.</p>
+  <ol>
+    <li><a href="tests/percent.html"><b>height: 100%</b><span>html, body and the box all 100%</span></a></li>
+    <li><a href="tests/vh.html"><b>height: 100vh</b><span>On iOS this is the large viewport, so the bottom is often hidden</span></a></li>
+    <li><a href="tests/svh.html"><b>height: 100svh</b><span>Small viewport: toolbars expanded</span></a></li>
+    <li><a href="tests/lvh.html"><b>height: 100lvh</b><span>Large viewport: toolbars collapsed</span></a></li>
+    <li><a href="tests/dvh.html"><b>height: 100dvh</b><span>Dynamic: tracks toolbar state</span></a></li>
+    <li><a href="tests/fixed.html"><b>position: fixed; inset: 0</b><span>Pinned to the layout viewport</span></a></li>
+    <li><a href="tests/fill-available.html"><b>-webkit-fill-available</b><span>Older WebKit workaround</span></a></li>
+    <li><a href="tests/js-height.html"><b>JS innerHeight</b><span>--app-h variable set from window.innerHeight on resize</span></a></li>
+  </ol>
+  <p>Tap <code>debug</code> to show or hide the panel, <code>Copy</code> for a JSON snapshot.
+    Add <code>?scroll</code> to a test URL to unlock scrolling and see what overflows.
+    Add to Home Screen to test standalone/fullscreen mode.</p>
+</main>
+</body>
+</html>

@@ -286,3 +286,53 @@ html[data-test] {
 html[data-test] body {
   background: transparent;
 }
+
+/* Background fill tests: stage becomes an outline of the layout viewport; the page is filled by other means */
+.home h2 {
+  margin: 20px 0 4px;
+  font-size: 18px;
+}
+html[data-group='bg'] {
+  background: none;
+}
+html[data-group='bg'] .stage {
+  position: fixed;
+  inset: 0;
+  background: none;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.7);
+}
+html[data-test='bg-html-color'] {
+  background: #2a9d8f;
+}
+html[data-test='bg-body-color'] body {
+  background: #2a9d8f;
+}
+html[data-test='bg-html-stripes'] {
+  background: repeating-linear-gradient(#264653 0 20px, #e9c46a 20px 40px);
+}
+html[data-test='bg-html-image'],
+html[data-test='bg-html-image-tall'],
+html[data-test='bg-html-image-fixed'] {
+  height: 100%;
+  background: url('./assets/bg.svg') center top / cover no-repeat;
+}
+html[data-test='bg-html-image-tall'] {
+  height: calc(100lvh + env(safe-area-inset-bottom, 0px));
+}
+html[data-test='bg-html-image-fixed'] {
+  background-attachment: fixed;
+}
+.bg-img {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(100lvh + 100px);
+  object-fit: cover;
+  object-position: center bottom;
+}
+html[data-test='img-fixed'] .bg-img {
+  position: fixed;
+}
+html[data-test='img-absolute'] .bg-img {
+  position: absolute;
+}

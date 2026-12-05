@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef } from 'react';
 import { DebugPanel } from './DebugPanel';
 import { useViewport } from './useViewport';
 import type { Test } from './tests';
+import bgUrl from './assets/bg.svg';
 
 export function TestPage({ test, allowScroll }: { test: Test; allowScroll: boolean }) {
   const stageRef = useRef<HTMLElement>(null);
@@ -11,6 +12,7 @@ export function TestPage({ test, allowScroll }: { test: Test; allowScroll: boole
   useLayoutEffect(() => {
     const root = document.documentElement;
     root.dataset.test = test.id;
+    if (test.group) root.dataset.group = test.group;
     root.classList.toggle('allow-scroll', allowScroll);
 
     let stopJsHeight = () => {};
@@ -27,6 +29,7 @@ export function TestPage({ test, allowScroll }: { test: Test; allowScroll: boole
 
     return () => {
       delete root.dataset.test;
+      delete root.dataset.group;
       root.classList.remove('allow-scroll');
       stopJsHeight();
     };
@@ -40,6 +43,7 @@ export function TestPage({ test, allowScroll }: { test: Test; allowScroll: boole
 
   return (
     <>
+      {test.img && <img className="bg-img" src={bgUrl} alt="" />}
       <main className="stage" ref={stageRef}>
         <div className="safe" />
         <div className="edge edge-top">TOP</div>

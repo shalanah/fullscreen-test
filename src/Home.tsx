@@ -14,7 +14,22 @@ export function Home() {
         should all be visible, and the page should never scroll.
       </p>
       <ol>
-        {TESTS.map((t) => (
+        {TESTS.filter((t) => !t.group).map((t) => (
+          <li key={t.id}>
+            <a href={`#/${t.id}`}>
+              <b>{t.label}</b>
+              <span>{t.desc}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <h2>Background fill</h2>
+      <p>
+        Does a background reach under the iOS 26 glass bar? The box is just a white outline here; watch the stripes and
+        image labels at the bottom of the screen.
+      </p>
+      <ol>
+        {TESTS.filter((t) => t.group === 'bg').map((t) => (
           <li key={t.id}>
             <a href={`#/${t.id}`}>
               <b>{t.label}</b>

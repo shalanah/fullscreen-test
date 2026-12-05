@@ -277,3 +277,12 @@ html[data-test='screen-height'] .stage {
 .home code {
   color: #ffd166;
 }
+
+/* Diagnostic: hot pink canvas behind the stage on test pages. Any pink you see is
+   page background the stage didn't cover (e.g. what Safari paints under its glass bar). */
+html[data-test] {
+  background: #ff2d95;
+}
+html[data-test] body {
+  background: transparent;
+}

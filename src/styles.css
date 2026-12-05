@@ -4,7 +4,7 @@
   box-sizing: border-box;
 }
 
-/* Lock page scrolling. Add ?scroll to the URL to unlock and see what overflows. */
+/* Lock page scrolling. Add ?scroll to the hash route to unlock and see what overflows. */
 html,
 body {
   margin: 0;
@@ -41,7 +41,7 @@ button:disabled {
   opacity: 0.5;
 }
 
-/* The element under test. Each test page sets its height. */
+/* The element under test. Sizing comes from the html[data-test] rules below. */
 .stage {
   position: relative;
   width: 100%;
@@ -181,4 +181,82 @@ button:disabled {
 }
 .bad {
   color: #ff6b6b;
+}
+
+/* Per-test sizing, keyed off html[data-test] (set by TestPage) */
+html[data-test='percent'],
+html[data-test='percent'] body,
+html[data-test='percent'] #root,
+html[data-test='percent'] .stage {
+  height: 100%;
+}
+html[data-test='vh'] .stage {
+  height: 100vh;
+}
+html[data-test='svh'] .stage {
+  height: 100svh;
+}
+html[data-test='lvh'] .stage {
+  height: 100lvh;
+}
+html[data-test='dvh'] .stage {
+  height: 100dvh;
+}
+html[data-test='fixed'] .stage {
+  position: fixed;
+  inset: 0;
+}
+html[data-test='fill-available'] {
+  height: -webkit-fill-available;
+}
+html[data-test='fill-available'] .stage {
+  height: 100vh;
+  height: -webkit-fill-available;
+}
+html[data-test='js-height'] .stage {
+  height: var(--app-h, 100vh);
+}
+
+/* Home: the page is locked; only this area scrolls so links stay reachable in landscape */
+.home {
+  position: fixed;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: calc(env(safe-area-inset-top, 0px) + 16px) calc(env(safe-area-inset-right, 0px) + 16px)
+    calc(env(safe-area-inset-bottom, 0px) + 16px) calc(env(safe-area-inset-left, 0px) + 16px);
+}
+.home h1 {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+.home p {
+  margin: 0 0 12px;
+  color: #bbb;
+}
+.home ol {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.home ol a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #1d3557;
+  text-decoration: none;
+  color: #fff;
+}
+.home ol b {
+  font-family: ui-monospace, Menlo, monospace;
+}
+.home ol span {
+  display: block;
+  font-size: 12px;
+  color: #a8c5e0;
+}
+.home code {
+  color: #ffd166;
 }

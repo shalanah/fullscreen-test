@@ -14,8 +14,9 @@ export function TestPage({ test, allowScroll }: { test: Test; allowScroll: boole
     root.classList.toggle('allow-scroll', allowScroll);
 
     let stopJsHeight = () => {};
-    if (test.id === 'js-height') {
-      const setAppHeight = () => root.style.setProperty('--app-h', `${innerHeight}px`);
+    const { jsHeight } = test;
+    if (jsHeight) {
+      const setAppHeight = () => root.style.setProperty('--app-h', `${jsHeight()}px`);
       setAppHeight();
       addEventListener('resize', setAppHeight);
       stopJsHeight = () => {
@@ -29,7 +30,7 @@ export function TestPage({ test, allowScroll }: { test: Test; allowScroll: boole
       root.classList.remove('allow-scroll');
       stopJsHeight();
     };
-  }, [test.id, allowScroll]);
+  }, [test, allowScroll]);
 
   useEffect(() => {
     document.title = `${test.label} · Fullscreen test`;

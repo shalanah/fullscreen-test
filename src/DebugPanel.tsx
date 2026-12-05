@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import type { Test } from './tests';
+import { screenHeight, type Test } from './tests';
 import type { ViewportState } from './useViewport';
 
 type Row = { section: string } | { key: string; value: string; status?: 'ok' | 'bad' };
@@ -46,6 +46,10 @@ function collectRows(
     const fits = Math.abs(s.top) < 1 && Math.abs(dh) < 1 && Math.abs(s.width - innerWidth) < 1;
     row('stage fits', fits ? 'yes' : `no (height off by ${num(dh)}px)`, fits ? 'ok' : 'bad');
   }
+  if (s) {
+    const gap = screenHeight() - s.bottom;
+    row('gap to screen bottom', Math.abs(gap) < 1 ? 'none' : `${num(gap)}px ${gap > 0 ? 'short' : 'past'}`, gap > 1 ? 'bad' : 'ok');
+  }
   row('scrolled', maxScroll ? `yes, up to ${num(maxScroll)}px` : 'never', maxScroll ? 'bad' : 'ok');
   row('overflow', overflow > 0 ? `${overflow}px past viewport` : 'none', overflow > 0 ? 'bad' : 'ok');
 
@@ -84,6 +88,7 @@ function collectRows(
 
   sec('Screen / mode');
   row('screen', wh(screen.width, screen.height));
+  row('screen − innerHeight', num(screenHeight() - innerHeight));
   row('avail', wh(screen.availWidth, screen.availHeight));
   row('dpr', devicePixelRatio);
   row('orientation', screen.orientation?.type ?? '?');

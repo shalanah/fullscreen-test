@@ -216,6 +216,23 @@ html[data-test='fill-available'] .stage {
 html[data-test='js-height'] .stage {
   height: var(--app-h, 100vh);
 }
+html[data-test='lvh-safe'] .stage {
+  height: calc(100lvh + env(safe-area-inset-bottom, 0px));
+}
+html[data-test='fixed-bleed'] .stage {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: calc(-1 * env(safe-area-inset-bottom, 0px));
+}
+html[data-test='screen-height'] .stage {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--app-h, 100lvh);
+}
 
 /* Home: the page is locked; only this area scrolls so links stay reachable in landscape */
 .home {
